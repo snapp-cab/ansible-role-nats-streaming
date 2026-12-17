@@ -34,11 +34,11 @@ streaming: {
         channels: {
         {% for channel, store_limit in nats_streaming_store_limits_channels.items() %}
            "{{ channel }}": {
-               max_subs: {{ store_limit.max_subs | default(omit) }}
-               max_msgs: {{ store_limit.max_msgs | default(omit) }}
-               max_bytes: {{ store_limit.max_bytes | default(omit) }}
-               max_age: {{ store_limit.max_age | default(omit) }}
-               max_inactivity: {{ store_limit.max_inactivity | default(omit) }}
+        {% for key in ['max_subs', 'max_msgs', 'max_bytes', 'max_age', 'max_inactivity'] %}
+        {% if store_limit[key] is defined %}
+               {{ key }}: {{ store_limit[key] }}
+        {% endif %}
+        {% endfor %}
            }
         {% endfor %}
         }

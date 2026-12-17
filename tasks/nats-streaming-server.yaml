@@ -19,13 +19,8 @@
     mode: 0644
     backup: true
   notify:
-    - reload daemon nats-streaming-server
-
-- name: Ensure NATS Streaming service is started and enabled on boot.
-  service:
-    name: nats-streaming-server
-    state: started
-    enabled: true
+    - reload systemd daemon
+    - restart nats-streaming-server
 
 - name: Create or update NATS Streaming configuration file (/etc/nats-streaming-server.conf)
   template:
@@ -35,3 +30,9 @@
     backup: true
   notify:
     - restart nats-streaming-server
+
+- name: Ensure NATS Streaming service is started and enabled on boot.
+  service:
+    name: nats-streaming-server
+    state: started
+    enabled: true

@@ -22,7 +22,8 @@
     mode: 0644
     backup: true
   notify:
-    - reload daemon nats-exporter
+    - reload systemd daemon
+    - restart nats-exporter
 
 - name: Ensure NATS exporter service is started and enabled on boot.
   service:
